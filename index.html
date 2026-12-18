@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator - Daniel Bitoba</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;background:#0a66c2;display:flex;justify-content:center;padding:20px}
+.box{background:white;padding:20px;border-radius:15px;width:300px;text-align:center}
+input{width:90%;padding:15px;font-size:22px;text-align:right;margin-bottom:10px}
+button{width:60px;height:50px;margin:4px;font-size:18px;border:none;border-radius:10px;background:#e8f0fe}
+.equal{background:#0a66c2;color:white}
+.clear{background:red;color:white}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Calculator</h2>
+<input id="display" readonly>
+<br>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('/')">/</button><br>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('*')">x</button><br>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('-')">-</button><br>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button class="equal" onclick="calc()">=</button>
+<button onclick="add('+')">+</button><br>
+<button class="clear" onclick="clr()">C</button>
+<p>Made by Daniel Bitoba</p>
+</div>
+<script>
+function add(v){document.getElementById('display').value+=v}
+function clr(){document.getElementById('display').value=''}
+function calc(){let d=document.getElementById('display');try{d.value=eval(d.value)}catch(e){d.value='Error'}}
+</script>
+</body>
+</html>
